@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>George Kaimoottil · Customer Solutions Engineer · Google gTech Ads · 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Display:wght@400;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --google-blue: #1A73E8;
+    --google-blue-light: #E8F0FE;
+    --google-blue-mid: #4285F4;
+    --google-red: #EA4335;
+    --google-yellow: #FBBC04;
+    --google-green: #34A853;
+    --bg: #F8F9FA;
+    --surface: #FFFFFF;
+    --surface2: #F1F3F4;
+    --border: #DADCE0;
+    --text: #202124;
+    --text-dim: #5F6368;
+    --text-lighter: #80868B;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'Google Sans', 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.6; }
+
+  .cursor-dot { width: 8px; height: 8px; background: var(--google-blue); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; transition: transform 0.1s; mix-blend-mode: multiply; }
+
+  nav { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); padding: 0 40px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+  .nav-brand { display: flex; align-items: center; gap: 12px; }
+  .nav-g { width: 32px; height: 32px; background: var(--google-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; color: white; }
+  .nav-name { font-family: 'Google Sans Display', sans-serif; font-size: 17px; font-weight: 700; color: var(--text); }
+  .nav-links { display: flex; gap: 4px; }
+  .nav-links a { padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 500; color: var(--text-dim); text-decoration: none; transition: all 0.2s; }
+  .nav-links a:hover { background: var(--google-blue-light); color: var(--google-blue); }
+
+  .hero { min-height: 92vh; display: grid; grid-template-columns: 1fr 1fr; max-width: 1140px; margin: 0 auto; padding: 80px 40px; gap: 60px; align-items: center; }
+  .hero-chip { display: inline-flex; align-items: center; gap: 8px; background: var(--google-blue-light); color: var(--google-blue); font-size: 12px; font-weight: 500; padding: 6px 14px; border-radius: 20px; margin-bottom: 28px; letter-spacing: 0.02em; }
+  .hero-chip::before { content: '◉'; font-size: 8px; animation: pulse 2s ease infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  h1 { font-family: 'Google Sans Display', sans-serif; font-size: clamp(44px, 5.5vw, 68px); font-weight: 700; color: var(--text); line-height: 1.05; margin-bottom: 20px; letter-spacing: -0.02em; }
+  h1 .highlight { color: var(--google-blue); }
+  .hero-desc { font-size: 16px; color: var(--text-dim); line-height: 1.75; margin-bottom: 36px; max-width: 480px; }
+  .hero-desc strong { color: var(--text); font-weight: 500; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .btn-filled { background: var(--google-blue); color: white; padding: 12px 24px; border-radius: 24px; font-size: 14px; font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s; box-shadow: 0 2px 6px rgba(26,115,232,0.3); }
+  .btn-filled:hover { background: #1557B0; box-shadow: 0 4px 12px rgba(26,115,232,0.4); transform: translateY(-1px); }
+  .btn-outlined { background: transparent; color: var(--google-blue); padding: 11px 24px; border-radius: 24px; border: 1.5px solid var(--google-blue); font-size: 14px; font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s; }
+  .btn-outlined:hover { background: var(--google-blue-light); transform: translateY(-1px); }
+
+  .hero-right { display: flex; flex-direction: column; gap: 16px; }
+  .terminal-card { background: #0D1117; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,0.15); }
+  .terminal-bar { background: #161B22; padding: 10px 16px; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot-r { background: #FF5F57; } .dot-y { background: #FFBD2E; } .dot-g { background: #28C840; }
+  .terminal-title { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6E7681; margin-left: 8px; }
+  .terminal-body { padding: 20px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.9; }
+  .t-comment { color: #6E7681; } .t-key { color: #7EE787; } .t-val { color: #79C0FF; } .t-str { color: #A5D6FF; } .t-num { color: #F8CC72; } .t-bool { color: #FF7B72; }
+
+  .stat-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat-chip { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; transition: all 0.2s; }
+  .stat-chip:hover { border-color: var(--google-blue); box-shadow: 0 2px 8px rgba(26,115,232,0.1); }
+  .chip-num { font-family: 'Google Sans Display', sans-serif; font-size: 28px; font-weight: 700; color: var(--google-blue); line-height: 1; margin-bottom: 4px; }
+  .chip-label { font-size: 12px; color: var(--text-dim); font-weight: 500; }
+
+  .section { max-width: 1140px; margin: 0 auto; padding: 80px 40px; }
+  .section-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--google-blue); margin-bottom: 10px; }
+  h2 { font-family: 'Google Sans Display', sans-serif; font-size: clamp(28px, 3.5vw, 40px); font-weight: 700; color: var(--text); line-height: 1.15; margin-bottom: 12px; letter-spacing: -0.015em; }
+  h2 em { font-style: normal; color: var(--google-blue); }
+  .section-desc { color: var(--text-dim); font-size: 15px; line-height: 1.7; max-width: 600px; margin-bottom: 48px; }
+
+  .match-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 60px; }
+  .match-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 28px; transition: all 0.25s; position: relative; overflow: hidden; }
+  .match-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .match-card.blue::before { background: var(--google-blue); }
+  .match-card.red::before { background: var(--google-red); }
+  .match-card.yellow::before { background: var(--google-yellow); }
+  .match-card.green::before { background: var(--google-green); }
+  .match-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.1); transform: translateY(-2px); }
+  .match-tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; }
+  .match-card.blue .match-tag { color: var(--google-blue); }
+  .match-card.red .match-tag { color: var(--google-red); }
+  .match-card.yellow .match-tag { color: #B06E00; }
+  .match-card.green .match-tag { color: var(--google-green); }
+  .match-title { font-weight: 600; font-size: 16px; color: var(--text); margin-bottom: 8px; }
+  .match-desc { font-size: 13.5px; color: var(--text-dim); line-height: 1.6; }
+  .match-desc strong { color: var(--text); font-weight: 500; }
+
+  .timeline { position: relative; margin-top: 8px; }
+  .timeline::before { content: ''; position: absolute; left: 16px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(to bottom, var(--google-blue), var(--border)); }
+  .tl-item { display: grid; grid-template-columns: 48px 1fr; gap: 20px; margin-bottom: 36px; }
+  .tl-dot-col { display: flex; flex-direction: column; align-items: center; padding-top: 4px; }
+  .tl-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--google-blue); background: var(--surface); flex-shrink: 0; z-index: 1; }
+  .tl-dot.filled { background: var(--google-blue); }
+  .tl-content { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px; transition: border-color 0.2s; }
+  .tl-content:hover { border-color: var(--google-blue); }
+  .tl-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px; flex-wrap: wrap; gap: 8px; }
+  .tl-role { font-weight: 600; font-size: 15.5px; color: var(--text); }
+  .tl-period { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-lighter); white-space: nowrap; }
+  .tl-org { font-size: 13px; color: var(--google-blue); margin-bottom: 12px; font-weight: 500; }
+  .tl-type { display: inline-block; background: var(--google-blue-light); color: var(--google-blue); font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 10px; margin-left: 8px; vertical-align: middle; letter-spacing: 0.03em; }
+  .tl-type.ft { background: #E6F4EA; color: var(--google-green); }
+  .tl-bullets { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .tl-bullets li { font-size: 13.5px; color: var(--text-dim); line-height: 1.6; padding-left: 16px; position: relative; }
+  .tl-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--google-blue); font-size: 11px; top: 2px; }
+  .tl-bullets li strong { color: var(--text); font-weight: 500; }
+
+  .skills-section { background: var(--surface2); padding: 80px 0; }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .skill-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; transition: all 0.2s; }
+  .skill-card:hover { border-color: var(--google-blue); transform: translateY(-2px); box-shadow: 0 4px 16px rgba(26,115,232,0.08); }
+  .skill-card-tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--google-blue); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+  .skill-card-name { font-weight: 600; font-size: 14px; color: var(--text); margin-bottom: 8px; }
+  .skill-card-items { font-size: 12.5px; color: var(--text-dim); line-height: 1.65; }
+
+  .cred-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+  .cred-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; transition: all 0.2s; }
+  .cred-card:hover { border-color: var(--google-blue); box-shadow: 0 4px 16px rgba(26,115,232,0.08); }
+  .cred-card.featured { border-color: var(--google-blue); background: var(--google-blue-light); }
+  .cred-inst { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--google-blue); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+  .cred-name { font-weight: 600; font-size: 14px; color: var(--text); margin-bottom: 6px; }
+  .cred-year { font-size: 12px; color: var(--text-dim); line-height: 1.5; }
+
+  .gcc-section { background: #0D1117; padding: 80px 0; }
+  .gcc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+  .gcc-card { border: 1px solid #30363D; border-radius: 12px; padding: 28px; transition: border-color 0.2s; }
+  .gcc-card:hover { border-color: #79C0FF; }
+  .gcc-num { font-family: 'Google Sans Display', sans-serif; font-size: 48px; font-weight: 700; color: #79C0FF; line-height: 1; margin-bottom: 8px; }
+  .gcc-title { font-size: 14px; font-weight: 600; color: #E6EDF3; margin-bottom: 10px; }
+  .gcc-desc { font-size: 13px; color: #8B949E; line-height: 1.65; }
+
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+  .why-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 28px; transition: all 0.2s; }
+  .why-card:hover { border-color: var(--google-blue); transform: translateY(-2px); box-shadow: 0 4px 16px rgba(26,115,232,0.08); }
+  .why-icon { font-size: 28px; margin-bottom: 12px; }
+  .why-title { font-weight: 600; font-size: 15px; color: var(--text); margin-bottom: 8px; }
+  .why-desc { font-size: 13.5px; color: var(--text-dim); line-height: 1.65; }
+
+  .contact-section { padding: 80px 0; }
+  .contact-row { display: flex; gap: 48px; flex-wrap: wrap; margin-top: 48px; }
+  .contact-lbl { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-lighter); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+  .contact-val { font-size: 16px; font-weight: 500; color: var(--text); }
+  .contact-val a { color: var(--google-blue); text-decoration: none; }
+  .contact-val a:hover { text-decoration: underline; }
+
+  footer { background: var(--surface2); border-top: 1px solid var(--border); padding: 24px 40px; display: flex; align-items: center; justify-content: space-between; }
+  footer p { font-size: 13px; color: var(--text-lighter); }
+  .g-dots { display: flex; gap: 8px; }
+  .g-dot { width: 12px; height: 12px; border-radius: 50%; }
+</style>
+</head>
+<body>
+<div class="cursor-dot" id="cd"></div>
+
+<nav>
+  <div class="nav-brand">
+    <div class="nav-g">GK</div>
+    <span class="nav-name">George Kaimoottil</span>
+  </div>
+  <div class="nav-links">
+    <a href="#match">Role Fit</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#credentials">Credentials</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-chip">Applying for Customer Solutions Engineer · gTech Ads</div>
+    <h1>Built for<br><span class="highlight">Google's</span><br>CSE Role.</h1>
+    <p class="hero-desc">
+      I architect production solutions, automate diagnostic pipelines, and support enterprise clients across the GCC — zero service disruption, government-grade SLAs.
+      <strong>MIT-founded startup experience. US engineering culture. Oxford ML. McKinsey Forward.</strong>
+    </p>
+    <div class="hero-actions">
+      <a href="mailto:georgevjr03@gmail.com" class="btn-filled">↗ Get in touch</a>
+      <a href="https://github.com/georgevjr03" target="_blank" class="btn-outlined">GitHub</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="terminal-card">
+      <div class="terminal-bar">
+        <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+        <span class="terminal-title">candidate_profile.json</span>
+      </div>
+      <div class="terminal-body">
+        <div class="t-comment">// George Kaimoottil — Customer Solutions Engineer</div>
+        <div><span class="t-key">"role_target"</span>: <span class="t-str">"gTech Ads, Google · Tel Aviv / Dubai"</span>,</div>
+        <div><span class="t-key">"location"</span>: <span class="t-str">"Dubai, UAE → Relocating Immediately"</span>,</div>
+        <div><span class="t-key">"degree"</span>: <span class="t-str">"B.Tech CSE · IIIT Kottayam"</span>,</div>
+        <div><span class="t-key">"cloud"</span>: <span class="t-str">"AWS Certified · GCP-Fluent"</span>,</div>
+        <div><span class="t-key">"resolution_improvement"</span>: <span class="t-str">"40% via automation"</span>,</div>
+        <div><span class="t-key">"pipeline_gain"</span>: <span class="t-num">7</span>,</div>
+        <div><span class="t-key">"zero_downtime_delivery"</span>: <span class="t-bool">true</span>,</div>
+        <div><span class="t-key">"mckinsey_forward"</span>: <span class="t-bool">true</span>,</div>
+        <div><span class="t-key">"oxford_ml_school"</span>: <span class="t-bool">true</span>,</div>
+        <div><span class="t-key">"available"</span>: <span class="t-str">"Immediately"</span></div>
+      </div>
+    </div>
+
+    <div class="stat-chips">
+      <div class="stat-chip"><div class="chip-num">7×</div><div class="chip-label">Pipeline efficiency gain via automation</div></div>
+      <div class="stat-chip"><div class="chip-num">40%</div><div class="chip-label">Resolution time improvement</div></div>
+      <div class="stat-chip"><div class="chip-num">500+</div><div class="chip-label">Live records — zero service disruption</div></div>
+      <div class="stat-chip"><div class="chip-num">2</div><div class="chip-label">Simultaneous production systems · GCC</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ROLE FIT -->
+<div id="match" style="background: var(--surface2); padding: 80px 0;">
+  <div class="section" style="padding-top:0;padding-bottom:0;">
+    <div class="section-eyebrow">Responsibilities Alignment</div>
+    <h2>Every CSE Responsibility.<br><em>Already My Day Job.</em></h2>
+    <p class="section-desc">The Customer Solutions Engineer role has three core responsibilities. Here is exactly where my current work maps — demonstrably, not aspirationally.</p>
+
+    <div class="match-grid">
+      <div class="match-card blue">
+        <div class="match-tag">Responsibility 1 · Architect & Deliver</div>
+        <div class="match-title">Building solutions with Google Cloud & AI</div>
+        <div class="match-desc">I build production API integrations, ML pipelines, and cloud-backed systems. At Maura (MIT-founded), I built <strong>Graph RAG systems, experiment tracking, and model versioning pipelines</strong> under US-headquartered leadership. AWS Certified Cloud Practitioner with deep GCP architectural fluency. This is the prototype-and-deliver mandate the CSE role requires.</div>
+      </div>
+      <div class="match-card red">
+        <div class="match-tag">Responsibility 2 · Client Partnership</div>
+        <div class="match-title">Working with Google's largest advertisers</div>
+        <div class="match-desc">I partner with enterprise and government-sector clients across UAE and KSA simultaneously — collecting requirements, providing consultancy, and translating complex technical findings into <strong>clear, actionable guidance for non-technical stakeholders</strong>. This is the cross-functional, client-facing model the CSE mandate describes.</div>
+      </div>
+      <div class="match-card yellow">
+        <div class="match-tag">Responsibility 3 · Proactive Problem-Solving</div>
+        <div class="match-title">Identifying and solving client problems creatively</div>
+        <div class="match-desc">When a live government system failed with <strong>zero documentation and 500+ records at risk</strong>, I diagnosed the root cause, rebuilt the pipeline, and restored full operation in six weeks — zero disruption. That is the proactive, high-ownership problem-solving the CSE role demands. I also built Python automation that reduced resolution time by 40% and pipeline overhead by 7×.</div>
+      </div>
+      <div class="match-card green">
+        <div class="match-tag">Minimum Qualifications · Fully Met</div>
+        <div class="match-title">Client-side web, Python/SQL, Linux — all active</div>
+        <div class="match-desc">HTML, CSS, JavaScript, HTTP/S: active daily. Python automation and SQL (MySQL, PostgreSQL, BigQuery-equivalent): production use in live government systems. Linux/Unix: daily administration. REST API debugging: core activity across both current roles. <strong>Every minimum qualification is a current capability</strong>, not a theoretical one.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GCC ADVANTAGE -->
+<div class="gcc-section">
+  <div class="section">
+    <div class="section-eyebrow" style="color:#79C0FF;">International & GCC Advantage</div>
+    <h2 style="color:#E6EDF3;">A Candidate Who Has<br><em style="color:#79C0FF;">Already Worked at Google's Scale</em></h2>
+    <p class="section-desc" style="color:#8B949E;">Supporting enterprise clients across multiple countries simultaneously, under live production SLAs, is Google's support model. I already live that model.</p>
+
+    <div class="gcc-grid">
+      <div class="gcc-card">
+        <div class="gcc-num">2</div>
+        <div class="gcc-title">Countries · Simultaneously</div>
+        <div class="gcc-desc">Maintaining live production systems in UAE and Saudi Arabia at the same time — across different regulatory environments, client cultures, and technical stacks.</div>
+      </div>
+      <div class="gcc-card">
+        <div class="gcc-num">3+</div>
+        <div class="gcc-title">Countries of Work Experience</div>
+        <div class="gcc-desc">Professional experience spanning India, UAE, KSA, and remote collaboration with US-headquartered MIT-founded startup leadership — the cross-cultural proficiency Google's global team requires.</div>
+      </div>
+      <div class="gcc-card">
+        <div class="gcc-num">0</div>
+        <div class="gcc-title">Service Disruptions Delivered</div>
+        <div class="gcc-desc">Zero-downtime delivery on mission-critical government systems under enterprise SLAs — the reliability standard gTech Ads sets for its clients and partners worldwide.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="section" id="experience">
+  <div class="section-eyebrow">Professional Experience</div>
+  <h2>The Work That Built<br><em>a Google CSE-Ready Engineer</em></h2>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot-col"><div class="tl-dot filled"></div></div>
+      <div class="tl-content">
+        <div class="tl-header">
+          <span class="tl-role">Technical Support & Operations Engineer <span class="tl-type ft">Full-Time</span></span>
+          <span class="tl-period">May 2025 – Present</span>
+        </div>
+        <div class="tl-org">Reach Group · Dubai, UAE</div>
+        <ul class="tl-bullets">
+          <li>Architect and maintain <strong>server-side API integrations</strong> connecting UAE and KSA government platforms to internal systems — authentication, data transformation, pipeline reliability, and REST endpoint management.</li>
+          <li>Developed Python and SQL automation scripts reducing resolution time by <strong>40%</strong> and pipeline overhead by <strong>7×</strong> for a UAE government enterprise client — directly analogous to Google CSE's automation and efficiency mandate.</li>
+          <li>Built and maintained <strong>Power BI dashboards</strong> integrating the Saudi Muqeem government API; enforced schema consistency and documented all procedural changes for non-technical operations teams.</li>
+          <li>Translate complex technical findings into <strong>executive-ready recommendations</strong> for senior non-technical stakeholders across UAE and KSA — the cross-functional, client-facing communication model Google's CSE role requires.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot-col"><div class="tl-dot filled"></div></div>
+      <div class="tl-content">
+        <div class="tl-header">
+          <span class="tl-role">IT Support & Systems Engineer <span class="tl-type ft">Full-Time</span></span>
+          <span class="tl-period">Oct 2024 – Present</span>
+        </div>
+        <div class="tl-org">Emdad Human Resources Company · Riyadh, KSA (Remote)</div>
+        <ul class="tl-bullets">
+          <li>Sole engineer on a live government system failure: diagnosed root cause, rebuilt the API pipeline, restored <strong>500+ active records — zero service disruption</strong> in six weeks.</li>
+          <li>Implemented API integrations with the Saudi Muqeem government HR database; built and debugged a <strong>Flutter-based Employee Self-Service mobile application</strong> end-to-end spanning backend APIs, navigation, data validation, and UI.</li>
+          <li>Established monitoring, alerting, and incident runbooks; authored technical documentation enabling non-technical staff to self-serve common issues — the knowledge-management discipline gTech operates at scale.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot-col"><div class="tl-dot"></div></div>
+      <div class="tl-content">
+        <div class="tl-header">
+          <span class="tl-role">AI & Software Engineering Intern <span class="tl-type">Internship</span></span>
+          <span class="tl-period">Jun 2024 – Apr 2025</span>
+        </div>
+        <div class="tl-org">Maura · MIT-Founded AI Startup · UAE (US-Headquartered)</div>
+        <ul class="tl-bullets">
+          <li>Built end-to-end <strong>ML pipelines</strong> (feature extraction → training → evaluation) from first principles; optimised model inference latency using quantisation and mixed-precision techniques for production endpoints.</li>
+          <li>Implemented <strong>experiment tracking, model versioning, and evaluation dashboards</strong>; operated directly under US-headquartered leadership — full accountability, US engineering culture, cross-timezone coordination (UAE, Sweden, USA).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot-col"><div class="tl-dot"></div></div>
+      <div class="tl-content">
+        <div class="tl-header">
+          <span class="tl-role">iOS Engineering Intern <span class="tl-type">Internship</span></span>
+          <span class="tl-period">Aug 2023 – Jun 2024</span>
+        </div>
+        <div class="tl-org">Chamberly · UAE</div>
+        <ul class="tl-bullets">
+          <li>Integrated <strong>Amazon ML API and Firebase real-time data pipelines</strong> into a production iOS application; debugged cross-functional issues across device sensors, cloud storage, and client-facing UI.</li>
+          <li>Collaborated across engineering, design, and product teams — directly mapping to Google's cross-functional CSE partnership model with Sales, Product, and Engineering.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot-col"><div class="tl-dot"></div></div>
+      <div class="tl-content">
+        <div class="tl-header">
+          <span class="tl-role">Android Engineering Intern <span class="tl-type">Internship</span></span>
+          <span class="tl-period">Jan 2023 – Jun 2023</span>
+        </div>
+        <div class="tl-org">Linumiz · India</div>
+        <ul class="tl-bullets">
+          <li>Built BLE-connected Android app and <strong>Alexa NLP voice skill</strong>; defined JSON NLU schema for device communication — early hands-on experience with structured data contracts and API-level debugging.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="skills-section">
+  <div class="section" id="skills">
+    <div class="section-eyebrow">Technical Arsenal</div>
+    <h2>Skills Mapped to<br><em>Every CSE Qualification</em></h2>
+
+    <div class="skills-grid" style="margin-top:40px;">
+      <div class="skill-card">
+        <div class="skill-card-tag">Minimum · Required</div>
+        <div class="skill-card-name">Client-Side Web Technologies</div>
+        <div class="skill-card-items">HTML · CSS · JavaScript · HTTP/S · REST APIs · JSON · DOM · Firebase Web SDK · Web performance debugging</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-tag">Minimum · Required</div>
+        <div class="skill-card-name">Languages & Databases</div>
+        <div class="skill-card-items">Python · SQL · Java · C++ · JavaScript · Kotlin · Swift · Dart · MySQL · PostgreSQL · BigQuery-equivalent · SQLite · ETL pipelines</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-tag">Preferred · Cloud</div>
+        <div class="skill-card-name">Google Cloud & AWS</div>
+        <div class="skill-card-items">AWS Certified Cloud Practitioner · EC2 · VPC · IAM · S3 · Firebase · Docker · CI/CD · GCP-architecture fluency · Scalable system design</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-tag">Preferred · AI/ML</div>
+        <div class="skill-card-name">ML Pipelines & Automation</div>
+        <div class="skill-card-items">End-to-end ML pipelines · Model versioning · Experiment tracking · Quantisation · Decision pipeline automation · Python automation tooling · 40% resolution gain demonstrated</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-tag">Preferred · Ads & MarTech</div>
+        <div class="skill-card-name">Google Ads & AdTech</div>
+        <div class="skill-card-items">Performance Max · Smart Bidding · GA4 · Tag Manager · Google Ads API architecture · Data layer · MarTech integration patterns · Measurement stack</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-tag">Preferred · Communication</div>
+        <div class="skill-card-name">Technical Translation & Partnership</div>
+        <div class="skill-card-items">Technical-to-non-technical communication · Cross-cultural GCC stakeholder management · Executive reporting · Incident runbooks · Root-cause analysis documentation</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CREDENTIALS -->
+<div class="section" id="credentials">
+  <div class="section-eyebrow">Education & Selective Credentials</div>
+  <h2>Selected by Institutions<br><em>That Compete With Google for Talent</em></h2>
+
+  <div class="cred-grid">
+    <div class="cred-card featured">
+      <div class="cred-inst">McKinsey & Company</div>
+      <div class="cred-name">McKinsey Forward Program — Globally Selected</div>
+      <div class="cred-year">Chosen from global applicants · Analytical excellence & problem-solving frameworks</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-inst">University of Oxford · OxML</div>
+      <div class="cred-name">ML Summer School 2025 — Accepted Delegate</div>
+      <div class="cred-year">Generative AI · Applied Deep Learning · ML Fundamentals</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-inst">Harvard University · HPAIR</div>
+      <div class="cred-name">Harvard Conference 2025 — Selected Delegate</div>
+      <div class="cred-year">Global Tech & Industry Leadership · Selected from thousands</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-inst">Amazon Web Services</div>
+      <div class="cred-name">AWS Certified Cloud Practitioner</div>
+      <div class="cred-year">Feb 2024 · Active · Cloud infrastructure, architecture & services</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-inst">IIIT Kottayam</div>
+      <div class="cred-name">B.Tech · Computer Science & Engineering</div>
+      <div class="cred-year">2021–2025 · Data Structures · Algorithms · Systems Design · Stats</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-inst">NIT Trichy · Dr. M. Sridevi</div>
+      <div class="cred-name">Summer Research Internship — CV & Image Processing</div>
+      <div class="cred-year">2024 · Faculty-supervised research publication</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-inst">National Centre for Mathematics</div>
+      <div class="cred-name">Advanced Mathematics Programme</div>
+      <div class="cred-year">2024 · Selected alongside PhD-level peers globally</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-inst">ICTS · Tata Institute</div>
+      <div class="cred-name">Gravitational Wave Astronomy Workshop</div>
+      <div class="cred-year">2024 · Quantitative & analytical foundations</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-inst">MIT-Founded Startup — Maura</div>
+      <div class="cred-name">US Engineering Culture · Full Technical Ownership</div>
+      <div class="cred-year">2024–2025 · Production ML systems · US-headquartered leadership</div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY GOOGLE -->
+<div style="background: var(--surface2); padding: 72px 0;">
+  <div class="section" style="padding-top:0;padding-bottom:0;">
+    <div class="section-eyebrow">Values Fit</div>
+    <h2>Why Google, Why gTech Ads,<br><em>Why the UAE & Tel Aviv Operations.</em></h2>
+    <p class="section-desc">Google's mission is to organise the world's information and make it universally accessible. gTech's role is to bring that mission to customers through technical expertise and partnership. The UAE and Tel Aviv offices are where that mission operates in the world's most strategically important emerging markets — and that is where I want to build my career.</p>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🔍</div>
+        <div class="why-title">Root Cause Over Workarounds</div>
+        <div class="why-desc">I don't patch symptoms. When a government system failed, I rebuilt it from the root cause. Google's engineering philosophy — rigorous, systematic, built to last — is the standard I already hold myself to in production.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">☁️</div>
+        <div class="why-title">Google Cloud + Ads: The Intersection I Want</div>
+        <div class="why-desc">The CSE role sits at the convergence of Google Cloud infrastructure and the Ads ecosystem — architecting solutions that bridge both. That specific technical intersection — production-grade, client-facing, cloud-backed — is exactly where my skills and interests converge.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🌍</div>
+        <div class="why-title">GCC & MENA: Built for This Market</div>
+        <div class="why-desc">I have lived and worked in the UAE and supported enterprise clients in Saudi Arabia simultaneously. Google's UAE and Tel Aviv operations are building the future of AdTech in the MENA region. I bring the regional fluency, enterprise client experience, and technical depth to contribute from day one.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-section">
+  <div class="section">
+    <div class="section-eyebrow">Get In Touch</div>
+    <h2>Ready to Architect, Automate,<br><em>and Deliver at Google Scale.</em></h2>
+    <div class="contact-row">
+      <div class="contact-item">
+        <div class="contact-lbl">Email</div>
+        <div class="contact-val"><a href="mailto:georgevjr03@gmail.com">georgevjr03@gmail.com</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-lbl">Phone</div>
+        <div class="contact-val">+971 50 938 2514</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-lbl">Current Location</div>
+        <div class="contact-val">Dubai, UAE · Own Visa · Available Immediately</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-lbl">GitHub</div>
+        <div class="contact-val"><a href="https://github.com/georgevjr03" target="_blank">github.com/georgevjr03</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>George Kaimoottil · Customer Solutions Engineer Application · Google gTech Ads · Tel Aviv / Dubai · 2026</p>
+  <div class="g-dots">
+    <div class="g-dot" style="background:#4285F4;"></div>
+    <div class="g-dot" style="background:#EA4335;"></div>
+    <div class="g-dot" style="background:#FBBC04;"></div>
+    <div class="g-dot" style="background:#34A853;"></div>
+  </div>
+</footer>
+
+<script>
+  const cd = document.getElementById('cd');
+  document.addEventListener('mousemove', e => {
+    cd.style.left = (e.clientX - 4) + 'px';
+    cd.style.top  = (e.clientY - 4) + 'px';
+  });
+</script>
+</body>
+</html>
